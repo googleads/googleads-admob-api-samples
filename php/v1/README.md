@@ -4,7 +4,7 @@ This collection of samples written in PHP provide usage examples for the AdMob A
 
 ## Prerequisites
 
-Please make sure that you have [Composer](https://getcomposer.org/download/) installed and are running PHP 7.2 or higher.
+Please make sure that you have [Composer](https://getcomposer.org/download/) installed and are running PHP 8.1 or higher.
 
 
 ## Setup Authentication
