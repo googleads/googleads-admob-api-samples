@@ -3,9 +3,8 @@
   "description": "AdMob API PHP Client Library Examples",
   "license": "Apache-2.0",
   "require": {
-    "php": ">=7.2",
-    "google/apiclient": "^2.0",
-    "google/apiclient-services": "dev-main"
+    "php": ">=8.1",
+    "google/apiclient": "^2.20.2"
   },
   "autoload": {
     "psr-4": { "Examples\\": "examples/" },
