@@ -23,32 +23,54 @@
   </developers>
 
   <url>http://maven.apache.org</url>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- These BOMs pin all google-http-client modules to one version and all
+           google-oauth-client modules to one version. Without them, Maven
+           resolves mixed versions through transitive dependencies. -->
+      <dependency>
+        <groupId>com.google.http-client</groupId>
+        <artifactId>google-http-client-bom</artifactId>
+        <version>${project.http.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.google.oauth-client</groupId>
+        <artifactId>google-oauth-client-bom</artifactId>
+        <version>${project.oauth.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
   <dependencies>
     <!-- https://mvnrepository.com/artifact/com.google.apis/google-api-services-admob -->
     <dependency>
       <groupId>com.google.apis</groupId>
       <artifactId>google-api-services-admob</artifactId>
-      <version>v1-rev20210414-1.31.0</version>
-    </dependency>
-    <dependency>
-      <groupId>com.google.http-client</groupId>
-      <artifactId>google-http-client-jackson2</artifactId>
-      <version>${project.http.version}</version>
+      <version>v1-rev20261130-2.9.3</version>
     </dependency>
     <dependency>
       <groupId>com.google.oauth-client</groupId>
       <artifactId>google-oauth-client-jetty</artifactId>
-      <version>${project.oauth.version}</version>
     </dependency>
     <dependency>
       <groupId>com.google.guava</groupId>
       <artifactId>guava</artifactId>
-      <version>[30.0-jre]</version>
+      <version>[33.8.0-jre]</version>
+    </dependency>
+    <!-- Provides javax.annotation.Nonnull and Nullable, which AdMobFactory imports. -->
+    <dependency>
+      <groupId>com.google.code.findbugs</groupId>
+      <artifactId>jsr305</artifactId>
+      <version>3.0.2</version>
     </dependency>
   </dependencies>
   <properties>
-    <project.http.version>1.38.0</project.http.version>
-    <project.oauth.version>1.31.0</project.oauth.version>
+    <project.http.version>2.2.1</project.http.version>
+    <project.oauth.version>1.40.0</project.oauth.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>

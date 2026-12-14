@@ -4,7 +4,8 @@ This collection of samples written in Java provide usage examples for the AdMob 
 
 ## Prerequisites
 
-Please make sure that you're running Java 7+ and have Maven installed.
+Install a Java Development Kit (JDK), version 8 or later, and
+[Apache Maven](https://maven.apache.org/install.html).
 
 ## Setup Authentication
 
@@ -21,7 +22,7 @@ To get started quickly, follow these steps.
    **Create**.
 1. From the Credentials page, click **Download JSON** next to the client ID you
    just created and save the file as `client_secrets.json` in the
-   */main/resources/* directory
+   `src/main/resources/` directory, replacing the placeholder file.
 
 ## Set up your environment ##
 ### Via the command line ###
