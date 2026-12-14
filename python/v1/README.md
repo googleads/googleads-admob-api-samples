@@ -4,7 +4,7 @@ This collection of samples written in Python provide usage examples for the AdMo
 
 ## Prerequisites
 
-Please make sure that you have [pip](https://pip.pypa.io/en/stable/installing/) installed and Python 3.5 or higher.
+Please make sure that you have [pip](https://pip.pypa.io/en/stable/installing/) installed and Python 3.10 or higher.
 
 ## Setup Authentication
 
@@ -28,8 +28,7 @@ To get started quickly, follow these steps.
 
 Execute the following command in the root directory of the AdMob API Python client library samples to install the dependencies.
 
-    $ pip install --upgrade google-api-python-client
-    $ pip install --upgrade google-auth-oauthlib
+    $ pip install -r requirements.txt
 
 ## Running the Examples ##
 
@@ -43,7 +42,16 @@ Before proceeding with the following steps, make sure you are in the root direct
 
 1. Complete the authorization steps in the browser.
 
-1. Enter the authorization code in the terminal surrounded by double quotes,
-   for example, "AUTHORIZATION_CODE".
-
 1. Enjoy exploring the AdMob API!
+
+## Available samples
+
+| Script | API method | Version | OAuth scope |
+| :--- | :--- | :--- | :--- |
+| `get_account.py` | `accounts.get` | `v1` | `admob.readonly` |
+| `list_accounts.py` | `accounts.list` | `v1` | `admob.readonly` |
+| `list_apps.py` | `accounts.apps.list` | `v1` | `admob.readonly` |
+| `list_ad_units.py` | `accounts.adUnits.list` | `v1` | `admob.readonly` |
+| `generate_network_report.py` | `accounts.networkReport.generate` | `v1` | `admob.readonly` |
+| `generate_mediation_report.py` | `accounts.mediationReport.generate` | `v1` | `admob.readonly` |
+| `generate_campaign_report.py` | `accounts.campaignReport.generate` | `v1beta` | `admob.readonly`, `drive.file` |

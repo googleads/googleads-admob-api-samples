@@ -1,4 +1,4 @@
-# Copyright 2020 Google LLC
+# Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -11,6 +11,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""Generates an AdMob campaign report and uploads it to Google Sheets."""
 
 import csv
 import time
@@ -73,7 +75,7 @@ def generate_campaign_report():
       .execute()
   )
 
-  return response['rows']
+  return response.get('rows', [])
 
 
 def save_to_csv(report, csv_output_path='/tmp/campaign_report.csv'):
@@ -132,6 +134,9 @@ def upload_csv_to_google_sheets(csv_output_path='/tmp/campaign_report.csv'):
 def main():
   # Call AdMob API to generate campaign report.
   report = generate_campaign_report()
+  if not report:
+    print('No campaign report rows returned.')
+    return
 
   # Save AdMob campaign report locally in CSV format.
   save_to_csv(report)

@@ -1,4 +1,4 @@
-# Copyright 2020 Google LLC
+# Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -11,6 +11,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+"""Lists ad units under an AdMob publisher account."""
 
 import admob_utils
 
@@ -54,15 +56,15 @@ def list_ad_units(service, publisher_id):
       print('Ad Unit Name: ' + ad_unit['name'])
       print('Ad Unit ID: ' + ad_unit['adUnitId'])
       print('Ad Unit Format: ' + ad_unit['adFormat'])
-      print('Ad Unit ID: ' + ad_unit['appId'])
+      print('Ad Unit App ID: ' + ad_unit['appId'])
       if 'adTypes' in ad_unit:
-        print('Ad Unit Format: ' + ', '.join(ad_unit['adTypes']))
+        print('Ad Unit Ad Types: ' + ', '.join(ad_unit['adTypes']))
 
     if 'nextPageToken' not in response:
       break
     # Update the next page token.
     next_page_token = response['nextPageToken']
-    # [END main_body]
+  # [END main_body]
 
 
 def main():
